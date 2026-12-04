@@ -1,0 +1,472 @@
+/* ========================================================
+   CARRYO ZOOM - MOBILE APPLICATION STYLES (iOS & Android)
+   ======================================================== */
+
+/* Mobile Bottom Navigation Bar (Zoom Mobile Style) */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background-color: var(--bg-sidebar);
+  border-top: 1px solid var(--border-color);
+  z-index: 100;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.mobile-nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s, transform 0.1s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.92);
+}
+
+.mobile-nav-item.active {
+  color: var(--accent-blue);
+}
+
+.mobile-nav-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Mobile Back Button in Chat Header */
+.mobile-back-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  padding: 6px;
+  margin-right: 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-back-btn:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile In-App Install Banner */
+.mobile-install-banner {
+  display: none;
+  background: linear-gradient(135deg, rgba(14, 113, 235, 0.2), rgba(0, 86, 198, 0.3));
+  border-bottom: 1px solid rgba(14, 113, 235, 0.4);
+  padding: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 80;
+  font-size: 0.82rem;
+  gap: 10px;
+}
+
+.mobile-install-banner.show {
+  display: flex;
+}
+
+.mobile-install-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.mobile-install-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-install-app {
+  background: var(--accent-blue);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-dismiss-install {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+/* Mobile Quick Action Buttons on Channels Screen */
+.mobile-meet-actions-card {
+  display: none;
+  padding: 14px;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-action-pill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  text-align: center;
+  gap: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-action-pill:active {
+  background: var(--bg-sidebar-hover);
+  border-color: var(--accent-blue);
+}
+
+.mobile-action-pill.primary {
+  background: rgba(14, 113, 235, 0.15);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.mobile-action-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mobile-action-pill.primary .mobile-action-icon {
+  background: var(--accent-blue);
+  color: white;
+}
+
+.mobile-action-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ========================================================
+   RESPONSIVE MEDIA QUERIES FOR MOBILE (< 768px)
+   ======================================================== */
+@media screen and (max-width: 768px) {
+  :root {
+    --header-height: 52px;
+  }
+
+  body {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 1. Header Adjustments */
+  .zoom-header {
+    padding: 0 12px;
+  }
+
+  .header-center {
+    display: none; /* Hide wide search bar on mobile, accessible via chat list */
+  }
+
+  .header-actions .btn-header-action {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+
+  .btn-header-action.primary {
+    display: none; /* Mobile action card replaces top meeting button */
+  }
+
+  #currentUserPill .user-info-text {
+    display: none; /* Just show avatar circle */
+  }
+
+  /* 2. Hide Desktop Left Dock */
+  .zoom-dock {
+    display: none !important;
+  }
+
+  /* 3. Show Mobile Bottom Navigation */
+  .mobile-bottom-nav {
+    display: flex !important;
+  }
+
+  .mobile-meet-actions-card {
+    display: flex !important;
+  }
+
+  /* 4. Layout Wrapper adjustments */
+  .app-container {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    position: relative;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+  }
+
+  /* 5. Mobile Navigation Logic: Two-Screen Conversation Flow */
+  /* Screen A: Channel & DM list (Default state) */
+  body:not(.in-conversation) .chat-sidebar {
+    display: flex !important;
+    width: 100% !important;
+    flex: 1;
+    border-right: none;
+  }
+
+  body:not(.in-conversation) .main-view-container {
+    display: none !important;
+  }
+
+  /* Screen B: Inside a Conversation */
+  body.in-conversation .chat-sidebar {
+    display: none !important;
+  }
+
+  body.in-conversation .main-view-container {
+    display: flex !important;
+    width: 100% !important;
+    flex: 1;
+  }
+
+  body.in-conversation .mobile-back-btn {
+    display: flex !important;
+  }
+
+  body.in-conversation .zoom-brand {
+    display: none; /* Make room for conversation title & back button */
+  }
+
+  /* Chat Header on Mobile */
+  .chat-header {
+    padding: 0 12px;
+  }
+
+  .chat-header-title {
+    font-size: 0.95rem;
+  }
+
+  .chat-header-topic {
+    font-size: 0.72rem;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-header-tool.call-btn span {
+    display: none; /* Just show camera icon on mobile */
+  }
+
+  .btn-header-tool.call-btn {
+    padding: 0 10px;
+    width: 36px;
+  }
+
+  /* Messages Area on Mobile */
+  .messages-container {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .message-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .message-text {
+    font-size: 0.88rem;
+  }
+
+  /* Mobile Input Bar */
+  .chat-input-wrapper {
+    padding: 0 10px 10px 10px;
+  }
+
+  .input-formatting-bar {
+    overflow-x: auto;
+    padding: 4px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chat-textarea {
+    font-size: 0.95rem; /* Prevents auto-zoom on iOS Safari */
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+
+  .tool-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .btn-send-message {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Emoji Picker on Mobile */
+  .emoji-popup {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: 70px;
+  }
+
+  /* 6. Mobile Video Meeting View */
+  .meeting-top-bar {
+    padding: 0 12px;
+    height: 48px;
+  }
+
+  .meeting-title-badge span:first-of-type {
+    display: none; /* Just show meeting ID on small screen */
+  }
+
+  .meeting-id-pill {
+    font-size: 0.72rem;
+  }
+
+  .video-grid {
+    padding: 8px;
+    gap: 8px;
+    grid-template-columns: 1fr; /* 1 column portrait stack on mobile */
+  }
+
+  .video-tile {
+    min-height: 180px;
+    max-height: 340px;
+  }
+
+  .meeting-bottom-bar {
+    height: 64px;
+    padding: 0 8px;
+    justify-content: space-around;
+  }
+
+  .dock-controls-group {
+    gap: 2px;
+  }
+
+  .zoom-ctrl-btn {
+    min-width: 44px;
+    height: 48px;
+    padding: 2px 4px;
+  }
+
+  .zoom-ctrl-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .zoom-ctrl-btn span {
+    font-size: 0.62rem;
+  }
+
+  .btn-end-meeting {
+    padding: 6px 12px !important;
+    font-size: 0.76rem !important;
+  }
+
+  /* In-Meeting Drawers convert to Mobile Bottom Sheets */
+  .meeting-side-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 75vh;
+    border-radius: 18px 18px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+    z-index: 160;
+  }
+
+  /* 7. Mobile Whiteboard View */
+  .whiteboard-toolbar {
+    padding: 0 8px;
+    height: 46px;
+    overflow-x: auto;
+  }
+
+  .wb-tool-group {
+    gap: 4px;
+  }
+
+  .wb-tool-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .wb-color-swatch {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* 8. Mobile Notes View */
+  .notes-editor-pane {
+    padding: 14px;
+  }
+
+  .notes-title-input {
+    font-size: 1.25rem;
+  }
+
+  .notes-textarea {
+    min-height: 180px;
+    font-size: 0.9rem;
+    padding: 12px;
+  }
+
+  /* Modals on Mobile */
+  .zoom-modal {
+    width: 95%;
+    max-width: 95%;
+    margin: 10px;
+  }
+}

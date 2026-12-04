@@ -66,8 +66,9 @@ app, socketio = create_app()
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 7000))
+    is_debug = os.environ.get('FLASK_DEBUG', '').lower() in ('1', 'true', 'yes')
     print(f"\n=======================================================")
     print(f"  Carryo Zoom Chat & Meet Server is running!")
     print(f"  Open your browser at: http://localhost:{port}")
     print(f"=======================================================\n")
-    socketio.run(app, host='0.0.0.0', port=port, debug=True, allow_unsafe_werkzeug=True)
+    socketio.run(app, host='0.0.0.0', port=port, debug=is_debug, allow_unsafe_werkzeug=True)
